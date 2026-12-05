@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thuis-dashboard: Volvo koppelen</title>
+<style>body{font-family:-apple-system,system-ui,sans-serif;background:#0b0d12;color:#f2f4f8;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center;padding:20px}code{background:#1f2430;padding:6px 10px;border-radius:8px;word-break:break-all}</style>
+</head><body><div id="t"><h2>Even geduld…</h2><p>Je wordt doorgestuurd naar het koppelscript op je Mac.</p></div>
+<script>
+// Volvo stuurt na het inloggen hierheen met ?code=...&state=... . Deze pagina geeft dat meteen door aan
+// het koppelscript dat op de Mac luistert (volvo_koppelen.py, poort 8765). Er wordt niets bewaard of verstuurd naar anderen.
+var q = location.search;
+if (q && q.indexOf("code=") > -1 || q.indexOf("error=") > -1) {
+  location.replace("http://localhost:8765/volvo" + q);
+  setTimeout(function () {
+    var code = new URLSearchParams(q).get("code") || "";
+    document.getElementById("t").innerHTML = "<h2>Doorsturen lukte niet</h2><p>Draait het koppelscript op je Mac? Of plak deze code in het script:</p><p><code>" + code.replace(/[<>&"]/g, "") + "</code></p>";
+  }, 4000);
+} else {
+  document.getElementById("t").innerHTML = "<h2>Thuis-dashboard</h2><p>Doorgeefpagina voor het koppelen van een Volvo aan een persoonlijk thuisdashboard.</p>";
+}
+</script></body></html>
